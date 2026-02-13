@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirna ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f, #ffb3c1);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    transition: 0.5s;
+}
+
+img {
+    width: 250px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    transition: 0.5s;
+}
+
+.buttons {
+    position: relative;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: #ff006e;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 0 15px rgba(255,0,110,0.8);
+    animation: pulse 1.5s infinite;
+}
+
+#noBtn {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0% { transform: translate(0px, 0px); }
+    25% { transform: translate(5px, -5px); }
+    50% { transform: translate(-5px, 5px); }
+    75% { transform: translate(5px, 5px); }
+    100% { transform: translate(0px, 0px); }
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <h1 id="question">Mirna… please answer carefully 🥺❤️<br>Will you be my Valentine?</h1>
+
+    <img id="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+    <div class="buttons">
+        <button id="yesBtn">YES 😍</button>
+        <button id="noBtn">NO 😈</button>
+    </div>
+</div>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+let yesBtn = document.getElementById("yesBtn");
+let question = document.getElementById("question");
+let gif = document.getElementById("gif");
+let attempt = 0;
+
+const chaosTexts = [
+    "Are you serious Mirna??",
+    "Think again 😭",
+    "That’s illegal.",
+    "Nice try.",
+    "I will cry.",
+    "Why are you like this?",
+    "Wrong answer detected.",
+    "System error: NO disabled."
+];
+
+function moveButton() {
+    attempt++;
+    
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if (attempt < chaosTexts.length) {
+        noBtn.innerText = chaosTexts[attempt];
+    }
+
+    if (attempt > 5) {
+        noBtn.style.transform = "rotate(" + (Math.random()*30-15) + "deg)";
+        document.body.classList.add("shake");
+        setTimeout(() => {
+            document.body.classList.remove("shake");
+        }, 300);
+    }
+
+    if (attempt > 10) {
+        noBtn.style.display = "none";
+        question.innerHTML = "Error 404: Wrong Answer Not Found 😌";
+    }
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    question.innerHTML = "SHE SAID YESSSS 😭❤️🔥<br>I love you so much Mirna.";
+    gif.src = "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif";
+    noBtn.style.display = "none";
+    yesBtn.style.display = "none";
+    launchConfetti();
+});
+
+function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.style.position = "absolute";
+        confetti.style.width = "10px";
+        confetti.style.height = "10px";
+        confetti.style.background = "white";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = "-10px";
+        confetti.style.opacity = Math.random();
+        confetti.style.borderRadius = "50%";
+        confetti.style.transition = "3s linear";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.style.top = window.innerHeight + "px";
+        }, 100);
+    }
+}
+</script>
+
+</body>
+</html>
